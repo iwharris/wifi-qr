@@ -99,7 +99,7 @@ class WifiQRWrapper {
      * segments at runtime, but @types/qrcode only types plain { mode, data } segments as input.
      */
     private get segments(): QRCode.QRCodeSegment[] {
-        return (this.code.segments as unknown) as QRCode.QRCodeSegment[];
+        return this.code.segments as unknown as QRCode.QRCodeSegment[];
     }
 
     /**
