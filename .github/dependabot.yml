@@ -1,0 +1,42 @@
+# Dependabot version updates.
+# Minor and patch npm updates arrive as one grouped PR each week, major
+# updates arrive as one PR per package, and GitHub Actions updates arrive
+# as one grouped PR. Security updates are grouped into one PR as well.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Edmonton
+    # Wait a few days before proposing a brand new release, so a bad or
+    # compromised publish has time to be pulled. Security updates skip this.
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Edmonton
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns:
+          - "*"
