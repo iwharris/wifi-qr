@@ -50,7 +50,7 @@
         "prettier": "^1.19.1",
         "ts-jest": "^29.4.15",
         "ts-node": "^8.5.4",
-        "typescript": "^5.9.3"
+        "typescript": "^7.0.2"
     },
     "overrides": {
         "glob": "^14.0.6",
