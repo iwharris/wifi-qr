@@ -95,6 +95,14 @@ class WifiQRWrapper {
     }
 
     /**
+     * The generated segments, typed as renderer input. qrcode accepts its own generated
+     * segments at runtime, but @types/qrcode only types plain { mode, data } segments as input.
+     */
+    private get segments(): QRCode.QRCodeSegment[] {
+        return (this.code.segments as unknown) as QRCode.QRCodeSegment[];
+    }
+
+    /**
      * Writes the QRCode to an HTML Canvas.
      *
      * @param element
@@ -106,7 +114,7 @@ class WifiQRWrapper {
         element: HTMLCanvasElement,
         opts?: QRCode.QRCodeRenderersOptions
     ): Promise<any> {
-        return QRCode.toCanvas(element, this.code.segments, opts);
+        return QRCode.toCanvas(element, this.segments, opts);
     }
 
     /**
@@ -118,7 +126,7 @@ class WifiQRWrapper {
      * @returns a Promise that resolves once the file is written
      */
     async toFile(path: string, opts?: QRCode.QRCodeToFileOptions): Promise<any> {
-        return QRCode.toFile(path, this.code.segments, opts);
+        return QRCode.toFile(path, this.segments, opts);
     }
 
     /**
@@ -130,7 +138,7 @@ class WifiQRWrapper {
      * @returns a Promise that resolves once the stream is complete
      */
     async toPngStream(stream: Writable, opts?: QRCode.QRCodeToFileStreamOptions): Promise<any> {
-        return QRCode.toFileStream(stream, this.code.segments, opts);
+        return QRCode.toFileStream(stream, this.segments, opts);
     }
 
     /**
@@ -141,6 +149,6 @@ class WifiQRWrapper {
      * @returns a Promise that resolves once the data URI is generated
      */
     async toDataUrl(opts?: QRCode.QRCodeToDataURLOptions): Promise<string> {
-        return QRCode.toDataURL(this.code.segments, opts);
+        return QRCode.toDataURL(this.segments, opts);
     }
 }
