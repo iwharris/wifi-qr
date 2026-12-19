@@ -31,7 +31,7 @@
     },
     "homepage": "https://github.com/iwharris/wifi-qr#readme",
     "dependencies": {
-        "commander": "^4.0.1",
+        "commander": "^15.1.0",
         "qrcode": "^1.4.4"
     },
     "devDependencies": {
