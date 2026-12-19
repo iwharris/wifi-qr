@@ -57,7 +57,7 @@ describe('index', () => {
                 ssid: '',
             };
 
-            expect(() => encodeWifiConfig(config)).toThrowError(/Tag \w+ requires a value/);
+            expect(() => encodeWifiConfig(config)).toThrow(/Tag \w+ requires a value/);
         });
 
         it('should escape special characters in tags', () => {
@@ -97,8 +97,8 @@ describe('index', () => {
 
             await expect(promise).resolves.toBeUndefined();
 
-            expect(stub).toBeCalledTimes(1);
-            expect(stub).toBeCalledWith(canvas, wrapper.code.segments, options);
+            expect(stub).toHaveBeenCalledTimes(1);
+            expect(stub).toHaveBeenCalledWith(canvas, wrapper.code.segments, options);
 
             stub.mockRestore();
         });
@@ -113,8 +113,8 @@ describe('index', () => {
 
             await expect(promise).resolves.toBeUndefined();
 
-            expect(stub).toBeCalledTimes(1);
-            expect(stub).toBeCalledWith(filePath, wrapper.code.segments, options);
+            expect(stub).toHaveBeenCalledTimes(1);
+            expect(stub).toHaveBeenCalledWith(filePath, wrapper.code.segments, options);
 
             stub.mockRestore();
         });
@@ -131,8 +131,8 @@ describe('index', () => {
 
             await expect(promise).resolves.toBeUndefined();
 
-            expect(stub).toBeCalledTimes(1);
-            expect(stub).toBeCalledWith(stream, wrapper.code.segments, options);
+            expect(stub).toHaveBeenCalledTimes(1);
+            expect(stub).toHaveBeenCalledWith(stream, wrapper.code.segments, options);
 
             stub.mockRestore();
         });
@@ -153,8 +153,8 @@ describe('index', () => {
 
             await expect(promise).resolves.toBe(testUri);
 
-            expect(stub).toBeCalledTimes(1);
-            expect(stub).toBeCalledWith(wrapper.code.segments, options);
+            expect(stub).toHaveBeenCalledTimes(1);
+            expect(stub).toHaveBeenCalledWith(wrapper.code.segments, options);
 
             stub.mockRestore();
         });
