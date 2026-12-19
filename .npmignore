@@ -1,4 +1,4 @@
-.circleci
+.github
 jest.config.js
 prettier.config.js
 tsconfig.json
