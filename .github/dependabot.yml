@@ -16,6 +16,14 @@ updates:
     cooldown:
       default-days: 3
     open-pull-requests-limit: 5
+    # typescript-eslint does not support TypeScript 7 yet (its peer range is
+    # <6.1). Remove this rule once it does.
+    ignore:
+      - dependency-name: typescript
+        versions: [">=7.0.0"]
+      # CI runs Node 22, so keep the Node type definitions on 22.
+      - dependency-name: "@types/node"
+        versions: [">=23.0.0"]
     groups:
       npm-minor-patch:
         applies-to: version-updates
